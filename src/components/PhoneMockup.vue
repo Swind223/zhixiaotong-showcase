@@ -2,15 +2,30 @@
 defineProps({
   variant: { type: String, default: 'home' },
   compact: { type: Boolean, default: false },
+  image: { type: String, default: '' },
+  alt: { type: String, default: '智校通应用界面截图' },
 })
 </script>
 
 <template>
-  <div class="phone" :class="[`phone--${variant}`, { 'phone--compact': compact }]">
+  <div
+    class="phone"
+    :class="[`phone--${variant}`, { 'phone--compact': compact, 'phone--screenshot': image }]"
+  >
     <div class="phone__frame">
       <span class="phone__button phone__button--left" aria-hidden="true"></span>
       <span class="phone__button phone__button--right" aria-hidden="true"></span>
       <div class="phone__screen">
+        <img
+          v-if="image"
+          class="phone__screenshot"
+          :src="image"
+          :alt="alt"
+          width="720"
+          height="1600"
+          decoding="async"
+        />
+        <template v-else>
         <div class="phone__status" aria-hidden="true">
           <span>9:41</span>
           <span class="phone__status-icons">
@@ -142,6 +157,7 @@ defineProps({
             <span v-for="n in 4" :key="n" :class="{ active: n === 3 }"></span>
           </div>
         </div>
+        </template>
       </div>
       <span class="phone__glare" aria-hidden="true"></span>
     </div>

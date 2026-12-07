@@ -23,10 +23,10 @@
 
           <div class="project-copy">
             <p class="project-copy__lead">
-              智校通是一款面向校园场景的 Android 应用。我们正在把项目背景、设计过程与真实产品资料，整理成一份完整、可阅读的项目档案。
+              智校通是一款面向校园场景的 Android 应用。本页把项目背景、设计过程与真实产品资料，整理成一份完整、可阅读的项目档案。
             </p>
             <p>
-              当前版本先建立品牌叙事与展示骨架：让访问者在第一时间理解它是什么、为什么存在，以及它正在走向哪里。项目文案、真实界面、演示视频与汇报资料，将在后续阶段逐步替换现有占位内容。
+              当前已完成展示框架，并接入 6 张真实界面截图与正式演示视频。项目背景文案、完整功能说明与汇报 PPT 仍将在后续阶段补充，所有未完成的占位内容都保持明确标注。
             </p>
           </div>
 
@@ -59,8 +59,9 @@
             <ul class="progress-list">
               <li class="is-done"><span>展示站框架</span><i>已完成</i></li>
               <li><span>项目文案</span><i>待补充</i></li>
-              <li><span>真实界面素材</span><i>待接入</i></li>
-              <li><span>视频 / PPT</span><i>待制作</i></li>
+              <li class="is-done"><span>真实界面素材</span><i>已完成</i></li>
+              <li class="is-done"><span>演示视频</span><i>已完成</i></li>
+              <li><span>正式 PPT</span><i>待制作</i></li>
             </ul>
           </div>
 

@@ -1,7 +1,53 @@
 <script setup>
 import { ref } from 'vue'
+import demoVideo from '../assets/media/video/zhixiaotong-campus-day.mp4'
+import videoPoster from '../assets/media/video/zhixiaotong-campus-day-poster.webp'
 
-const showNotice = ref(false)
+const videoEl = ref(null)
+const hasStarted = ref(false)
+
+const chapters = [
+  {
+    time: '00:18',
+    seconds: 18.5,
+    title: '课前 · 添加课程',
+    desc: '把高等数学加进课表',
+  },
+  {
+    time: '00:45',
+    seconds: 45.5,
+    title: '出发前 · 问问小智',
+    desc: '今天有哪些课程？',
+  },
+  {
+    time: '00:55',
+    seconds: 55.5,
+    title: '去图书馆 · 步行路线',
+    desc: '校园地图与步行指引',
+  },
+  {
+    time: '01:17',
+    seconds: 77,
+    title: '课余 · 校园动态',
+    desc: '看看本周校园活动',
+  },
+]
+
+const playVideo = () => {
+  videoEl.value?.play().catch(() => {})
+}
+
+const markStarted = () => {
+  hasStarted.value = true
+}
+
+const seekTo = (chapter) => {
+  const player = videoEl.value
+  if (!player) return
+  player.currentTime = chapter.seconds
+  player.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  player.play().catch(() => {})
+}
 </script>
 
 <template>
@@ -14,8 +60,8 @@ const showNotice = ref(false)
           <span>DEMO FILM</span>
         </div>
         <p class="section-top__note">
-          演示视频尚未制作。<br />
-          此区域为正式影像预留。
+          真实项目演示视频。<br />
+          01:50 · 16:9 · 含音频
         </p>
       </header>
 
@@ -23,87 +69,96 @@ const showNotice = ref(false)
         <div class="film-copy" v-reveal>
           <p class="overline">MOTION / 项目影像</p>
           <h2 class="display-heading">
-            <span>让产品自己说话，</span>
-            <em>视频稍后登场。</em>
+            <span>从早课到自习，</span>
+            <em>走过校园的一天。</em>
           </h2>
           <p class="film-copy__text">
-            这里将承载智校通的完整演示：从打开应用的第一秒，到核心流程的真实操作。视频仍在筹备中，因此我们不使用任何虚构画面填充。
+            一段 1 分 50 秒的项目演示。从添加课程、查看课表，到向小智提问、沿地图前往图书馆，跟随真实界面走完校园里的一天。
           </p>
           <div class="film-meta">
             <div><span>FORMAT</span><strong>16 : 9</strong></div>
-            <div><span>DURATION</span><strong>— : —</strong></div>
-            <div><span>STATUS</span><strong class="pending">待制作</strong></div>
+            <div><span>DURATION</span><strong>01 : 50</strong></div>
+            <div><span>STATUS</span><strong class="is-live">已上线</strong></div>
           </div>
         </div>
 
         <div class="film-visual" v-reveal="120">
-          <div class="video-shell" :class="{ 'has-notice': showNotice }">
+          <div class="video-shell">
             <div class="video-shell__top">
-              <span>DEMO REEL</span>
-              <span class="video-shell__status"><i></i> PENDING</span>
+              <span>DEMO REEL / 从早课到自习</span>
+              <span class="video-shell__status is-live"><i></i> READY TO PLAY</span>
             </div>
 
-            <div class="video-orbit" aria-hidden="true">
-              <span class="video-orbit__ring ring-a"></span>
-              <span class="video-orbit__ring ring-b"></span>
-              <span class="video-orbit__ring ring-c"></span>
-              <span class="video-orbit__core"></span>
-              <span class="video-orbit__cross cross-a">+</span>
-              <span class="video-orbit__cross cross-b">+</span>
-            </div>
-
-            <div class="video-center">
-              <button
-                class="play-button"
-                type="button"
-                aria-label="查看演示视频状态"
-                @click="showNotice = !showNotice"
+            <div class="video-player">
+              <video
+                id="demo-video"
+                ref="videoEl"
+                class="video-player__el"
+                :poster="videoPoster"
+                :controls="hasStarted"
+                playsinline
+                preload="metadata"
+                aria-label="智校通项目演示视频：从早课到自习"
+                @play="markStarted"
               >
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="M12.5 9.5 24 16l-11.5 6.5v-13Z" fill="currentColor" />
-                </svg>
-              </button>
-              <p class="video-center__title">VIDEO&nbsp;PLACEHOLDER</p>
-              <p class="video-center__sub">演示视频筹备中</p>
-            </div>
+                <source :src="demoVideo" type="video/mp4" />
+                你的浏览器不支持 HTML5 视频播放。
+              </video>
 
-            <Transition name="toast">
-              <div v-if="showNotice" class="video-toast" role="status">
-                <span>!</span>
-                <p>该区域为视频预留位，正式演示视频将在后续内容阶段制作并上传。</p>
-                <button type="button" aria-label="关闭提示" @click="showNotice = false">×</button>
-              </div>
-            </Transition>
+              <button
+                v-if="!hasStarted"
+                type="button"
+                class="video-cover"
+                aria-label="播放智校通项目演示视频"
+                @click="playVideo"
+              >
+                <span class="video-cover__shade" aria-hidden="true"></span>
+                <span class="video-cover__play">
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M12.5 9.5 24 16l-11.5 6.5v-13Z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="video-cover__label">PLAY THE FILM</span>
+                <span class="video-cover__note">01:50 · 真实项目演示</span>
+              </button>
+            </div>
 
             <div class="video-shell__bottom">
-              <span class="video-timeline"><i></i></span>
-              <span>00:00 / —:—</span>
+              <span>REAL PRODUCT WALKTHROUGH</span>
+              <span>1080P · STEREO</span>
               <span class="video-shell__size">16:9</span>
             </div>
           </div>
 
           <div class="film-caption">
-            <span>FIG. 03 — 视频区域预留</span>
-            <span>无虚构影像内容</span>
+            <span>FIG. 03 — 真实项目演示</span>
+            <span>《从早课到自习》· 01:50</span>
           </div>
         </div>
       </div>
 
-      <div class="storyboard" v-reveal="80">
-        <article v-for="(item, index) in ['开场 · 建立语境', '演示 · 核心流程', '收束 · 项目愿景']" :key="item">
-          <span class="storyboard__index">0{{ index + 1 }}</span>
-          <div class="storyboard__thumb" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </div>
-          <div class="storyboard__meta">
-            <strong>{{ item }}</strong>
-            <span>待制作</span>
-          </div>
-        </article>
-        <p class="storyboard__note">
-          <span>STORYBOARD</span>
-          分镜与脚本将在视频制作阶段补充。
-        </p>
+      <div class="video-chapters" v-reveal="80">
+        <div class="video-chapters__head">
+          <span>CHAPTERS / 04</span>
+          <p>点击章节，从对应片段开始播放。</p>
+        </div>
+        <button
+          v-for="chapter in chapters"
+          :key="chapter.time"
+          type="button"
+          class="chapter-card"
+          :aria-label="`播放 ${chapter.time} ${chapter.title}`"
+          @click="seekTo(chapter)"
+        >
+          <span class="chapter-card__time">{{ chapter.time }}</span>
+          <span class="chapter-card__play" aria-hidden="true">
+            <svg viewBox="0 0 20 20">
+              <path d="M7 4.5 15 10l-8 5.5v-11Z" fill="currentColor" />
+            </svg>
+          </span>
+          <strong>{{ chapter.title }}</strong>
+          <span class="chapter-card__desc">{{ chapter.desc }}</span>
+        </button>
       </div>
     </div>
   </section>

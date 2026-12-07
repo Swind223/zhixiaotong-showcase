@@ -1,5 +1,6 @@
 <script setup>
 import PhoneMockup from './PhoneMockup.vue'
+import homeShot from '../assets/media/screens/campus-home.webp'
 </script>
 
 <template>
@@ -35,7 +36,7 @@ import PhoneMockup from './PhoneMockup.vue'
 
         <p class="hero-desc">
           把校园里的分散日常，收进一个清晰的移动入口。这里记录智校通从想法、界面到工程实现的生长过程。
-          <span class="hero-desc__note">当前为网站基础版本，真实素材将在后续阶段持续补充。</span>
+          <span class="hero-desc__note">已接入真实项目演示与界面截图，项目文案与 PPT 持续补充中。</span>
         </p>
 
         <div class="hero-actions">
@@ -48,7 +49,7 @@ import PhoneMockup from './PhoneMockup.vue'
             </span>
           </a>
           <a class="text-link" href="#interface">
-            浏览界面概念
+            浏览真实界面
             <span aria-hidden="true">↘</span>
           </a>
         </div>
@@ -69,7 +70,7 @@ import PhoneMockup from './PhoneMockup.vue'
         </dl>
       </div>
 
-      <div class="hero-visual" aria-label="智校通界面概念占位展示">
+      <div class="hero-visual" aria-label="智校通真实界面展示">
         <div class="hero-stage">
           <div class="stage-grid" aria-hidden="true"></div>
           <div class="stage-disc" aria-hidden="true"></div>
@@ -78,18 +79,22 @@ import PhoneMockup from './PhoneMockup.vue'
 
           <span class="stage-cross stage-cross--tl" aria-hidden="true">+</span>
           <span class="stage-cross stage-cross--br" aria-hidden="true">+</span>
-          <span class="stage-note stage-note--top">INTERFACE CONCEPT / 非终版界面</span>
+          <span class="stage-note stage-note--top">REAL INTERFACE / 真实界面截图</span>
           <span class="stage-note stage-note--side">MOBILE&nbsp;·&nbsp;01</span>
 
           <div class="phone-float">
-            <PhoneMockup variant="home" />
+            <PhoneMockup
+              variant="home"
+              :image="homeShot"
+              alt="智校通校园首页真实界面截图"
+            />
           </div>
 
           <div class="float-card float-card--status">
-            <span class="float-card__label">CURRENT STAGE</span>
-            <strong>Foundation<br />01</strong>
+            <span class="float-card__label">SHOWCASE STATUS</span>
+            <strong>Content<br />Live</strong>
             <span class="float-card__line"></span>
-            <small>结构已就位 · 内容待填充</small>
+            <small>界面与视频已接入 · 内容持续补充</small>
           </div>
 
           <div class="float-card float-card--tag">

@@ -60,7 +60,7 @@
         <div class="footer-col footer-col--note">
           <span>CONTENT NOTE</span>
           <p>
-            当前视频、PPT 与真实 APP 截图均为待补内容。页面内相关区域已明确标注为占位，不使用虚构素材。
+            页面中的界面截图与演示视频均来自真实项目。项目文案与正式 PPT 仍待补充，未完成区域已明确标注为占位。
           </p>
         </div>
       </div>

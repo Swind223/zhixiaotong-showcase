@@ -10,3 +10,4 @@ Thumbs.db
 .vscode/
 .idea/
 scripts/visual-check.mjs
+.materials/
