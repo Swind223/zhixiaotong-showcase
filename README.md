@@ -8,6 +8,9 @@
 
 - 展示站：https://swind223.github.io/zhixiaotong-showcase/
 - 仓库：https://github.com/Swind223/zhixiaotong-showcase
+- 二维码：`deliverables/qr/zhixiaotong-showcase-qr.png` / `.svg`
+
+二维码目标与上述正式地址完全一致，已在生成前验证网站公开可访问。
 
 ## 本地开发
 
@@ -34,11 +37,11 @@ Vite 的 `base` 固定为 `/zhixiaotong-showcase/`，与 GitHub Pages 项目路�
 - [x] 展示站基础结构
 - [x] 桌面端 / 移动端适配
 - [x] GitHub Pages 自动部署
+- [x] 正式二维码（PNG / SVG，已通过机器解码验证）
 - [ ] 项目背景与真实文案
 - [ ] 真实 APP 截图
 - [ ] 演示视频
 - [ ] 正式 PPT
-- [ ] 二维码（站点公开验证后生成）
 
 ## 设计说明
 
