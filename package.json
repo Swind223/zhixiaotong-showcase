@@ -1,0 +1,23 @@
+{
+  "name": "zhixiaotong-showcase",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "qr": "node scripts/generate-qr.mjs"
+  },
+  "dependencies": {
+    "vue": "^3.5.24"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.2",
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.65.2",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "vite": "^8.4.1"
+  }
+}

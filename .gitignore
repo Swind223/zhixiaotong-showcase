@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.preview/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.local
+.vscode/
+.idea/
+scripts/visual-check.mjs
