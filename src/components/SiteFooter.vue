@@ -24,15 +24,6 @@
             </span>
             <span>回到顶部</span>
           </a>
-          <a
-            class="footer-repo"
-            href="https://github.com/Swind223/zhixiaotong-showcase"
-            target="_blank"
-            rel="noreferrer"
-          >
-            查看 GitHub 仓库
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </div>
 
@@ -45,23 +36,6 @@
             <strong>智校通</strong>
             <small>ZHI XIAO TONG · PROJECT SHOWCASE</small>
           </div>
-        </div>
-
-        <div class="footer-col">
-          <span>PROJECT</span>
-          <p>校园移动应用<br />展示档案 V1.0</p>
-        </div>
-
-        <div class="footer-col">
-          <span>STATUS</span>
-          <p>基础版本已上线<br />内容持续完善中</p>
-        </div>
-
-        <div class="footer-col footer-col--note">
-          <span>CONTENT NOTE</span>
-          <p>
-            页面中的界面截图与演示视频均来自真实项目。项目文案与正式 PPT 仍待补充，未完成区域已明确标注为占位。
-          </p>
         </div>
       </div>
 
