@@ -7706,3 +7706,88 @@ body.lightbox-locked {
     margin-top: 20px;
   }
 }
+
+/* Mobile dossier paging */
+
+.dossier-mobile-note {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .dossier {
+    overflow: clip;
+  }
+
+  .dossier-mobile-note {
+    display: block;
+    margin-top: 30px;
+    font-family: var(--mono);
+    font-size: 6px;
+    letter-spacing: 0.08em;
+    color: var(--muted-light);
+  }
+
+  .dossier-index {
+    position: sticky;
+    top: 58px;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 8px;
+    background: rgba(14, 15, 21, 0.96);
+    border: 1px solid var(--line-light);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .dossier-index a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-height: 54px;
+    padding: 9px 8px;
+    border-right: 1px solid var(--line-light);
+    border-bottom: 0;
+  }
+
+  .dossier-index a:last-child {
+    border-right: 0;
+  }
+
+  .dossier-index a > span {
+    font-size: 5.8px;
+  }
+
+  .dossier-index strong {
+    font-size: 10.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .dossier-index em,
+  .dossier-index i {
+    display: none;
+  }
+
+  .dossier-index a.is-active {
+    background: rgba(255, 255, 255, 0.065);
+    box-shadow: inset 0 -1px 0 var(--violet-soft);
+  }
+
+  .dossier-index a.is-active strong {
+    color: var(--violet-soft);
+  }
+
+  .tsheet {
+    scroll-margin-top: 126px;
+  }
+
+  .tsheet:not(.is-mobile-active) {
+    display: none;
+  }
+
+  .tsheet.is-mobile-active {
+    display: block;
+  }
+}

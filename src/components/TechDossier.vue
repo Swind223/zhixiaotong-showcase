@@ -1,3 +1,36 @@
+<script setup>
+import { nextTick, onMounted, ref } from 'vue'
+
+const sheetIds = ['tech-architecture', 'tech-intelligence', 'tech-delivery']
+const activeSheet = ref(sheetIds[0])
+
+const scrollToSheet = (id, behavior = 'smooth') => {
+  const target = document.getElementById(id)
+  if (!target) return
+  const offset = window.matchMedia('(max-width: 760px)').matches ? 126 : 96
+  window.scrollTo({
+    top: target.getBoundingClientRect().top + window.scrollY - offset,
+    behavior,
+  })
+}
+
+const goToSheet = async (id) => {
+  if (!sheetIds.includes(id)) return
+  activeSheet.value = id
+  await nextTick()
+  scrollToSheet(id)
+  history.replaceState(null, '', `#${id}`)
+}
+
+onMounted(async () => {
+  const initialSheet = window.location.hash.replace('#', '')
+  if (!sheetIds.includes(initialSheet)) return
+  activeSheet.value = initialSheet
+  await nextTick()
+  requestAnimationFrame(() => scrollToSheet(initialSheet, 'auto'))
+})
+</script>
+
 <template>
   <section id="tech-dossier" class="dossier">
     <div class="dossier-bg" aria-hidden="true">
@@ -33,20 +66,34 @@
         </div>
       </header>
 
+      <p class="dossier-mobile-note">移动端分页阅读 · 共 3 页</p>
+
       <nav class="dossier-index" aria-label="技术档案目录" v-reveal>
-        <a href="#tech-architecture">
+        <a
+          href="#tech-architecture"
+          :class="{ 'is-active': activeSheet === 'tech-architecture' }"
+          @click.prevent="goToSheet('tech-architecture')"
+        >
           <span>05.1</span>
           <strong>应用架构</strong>
           <em>ARCHITECTURE</em>
           <i aria-hidden="true">↓</i>
         </a>
-        <a href="#tech-intelligence">
+        <a
+          href="#tech-intelligence"
+          :class="{ 'is-active': activeSheet === 'tech-intelligence' }"
+          @click.prevent="goToSheet('tech-intelligence')"
+        >
           <span>05.2</span>
           <strong>智能链路</strong>
           <em>RETRIEVAL &amp; AI</em>
           <i aria-hidden="true">↓</i>
         </a>
-        <a href="#tech-delivery">
+        <a
+          href="#tech-delivery"
+          :class="{ 'is-active': activeSheet === 'tech-delivery' }"
+          @click.prevent="goToSheet('tech-delivery')"
+        >
           <span>05.3</span>
           <strong>工程交付</strong>
           <em>DELIVERY</em>
@@ -55,7 +102,11 @@
       </nav>
 
       <!-- 05.1 Architecture -->
-      <article id="tech-architecture" class="tsheet tsheet--architecture" v-reveal>
+      <article
+        id="tech-architecture"
+        class="tsheet tsheet--architecture"
+        :class="{ 'is-mobile-active': activeSheet === 'tech-architecture' }"
+      >
         <header class="tsheet__head">
           <span class="tsheet__num">05.1</span>
           <div class="tsheet__title">
@@ -199,12 +250,16 @@
         <footer class="tsheet__footer">
           <span>SHEET 01 / 03</span>
           <span>APPLICATION ARCHITECTURE</span>
-          <a href="#tech-intelligence">NEXT / 05.2 <i aria-hidden="true">↓</i></a>
+          <a href="#tech-intelligence" @click.prevent="goToSheet('tech-intelligence')">NEXT / 05.2 <i aria-hidden="true">↓</i></a>
         </footer>
       </article>
 
       <!-- 05.2 Intelligence -->
-      <article id="tech-intelligence" class="tsheet tsheet--intelligence" v-reveal>
+      <article
+        id="tech-intelligence"
+        class="tsheet tsheet--intelligence"
+        :class="{ 'is-mobile-active': activeSheet === 'tech-intelligence' }"
+      >
         <header class="tsheet__head">
           <span class="tsheet__num">05.2</span>
           <div class="tsheet__title">
@@ -372,12 +427,16 @@
         <footer class="tsheet__footer">
           <span>SHEET 02 / 03</span>
           <span>RETRIEVAL &amp; AI</span>
-          <a href="#tech-delivery">NEXT / 05.3 <i aria-hidden="true">↓</i></a>
+          <a href="#tech-delivery" @click.prevent="goToSheet('tech-delivery')">NEXT / 05.3 <i aria-hidden="true">↓</i></a>
         </footer>
       </article>
 
       <!-- 05.3 Delivery -->
-      <article id="tech-delivery" class="tsheet tsheet--delivery" v-reveal>
+      <article
+        id="tech-delivery"
+        class="tsheet tsheet--delivery"
+        :class="{ 'is-mobile-active': activeSheet === 'tech-delivery' }"
+      >
         <header class="tsheet__head">
           <span class="tsheet__num">05.3</span>
           <div class="tsheet__title">
