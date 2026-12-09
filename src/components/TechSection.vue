@@ -14,8 +14,8 @@
           <span>TECHNOLOGY</span>
         </div>
         <p class="section-top__note">
-          展示站技术信息已就位。<br />
-          应用工程细节持续补充。
+          应用端 · 服务端 · 展示端<br />
+          三页技术档案。
         </p>
       </header>
 
@@ -25,14 +25,14 @@
             <div class="tech-panel__top">
               <span class="tech-dots"><i></i><i></i><i></i></span>
               <span>showcase.config.js</span>
-              <span class="tech-panel__state">LIVE SOON</span>
+              <span class="tech-panel__state">LIVE</span>
             </div>
             <div class="tech-code" aria-label="展示站技术配置示意">
               <p><span class="code-key">const</span> <span class="code-name">showcase</span> = {</p>
               <p class="indent"><span class="code-key">framework</span>: <span class="code-str">'Vue 3'</span>,</p>
               <p class="indent"><span class="code-key">builder</span>: <span class="code-str">'Vite'</span>,</p>
               <p class="indent"><span class="code-key">deploy</span>: <span class="code-str">'GitHub Pages'</span>,</p>
-              <p class="indent"><span class="code-key">status</span>: <span class="code-str">'foundation'</span>,</p>
+              <p class="indent"><span class="code-key">status</span>: <span class="code-str">'content-live'</span>,</p>
               <p class="indent"><span class="code-key">content</span>: <span class="code-str">'growing'</span></p>
               <p>}</p>
             </div>
@@ -65,7 +65,7 @@
             <em>支撑克制的体验。</em>
           </h2>
           <p class="tech-copy__lead">
-            应用端与展示端彼此独立。现有 Android 工程保持完整，展示站以更轻的方式承载项目叙事，并通过自动化流程完成公开交付。
+            应用端、服务端与展示端彼此独立。现有 Android 工程保持完整，展示站以更轻的方式承载项目叙事，并通过自动化流程完成公开交付。
           </p>
 
           <div class="tech-stack">
@@ -73,10 +73,10 @@
               <span class="tech-stack__num">01</span>
               <div>
                 <span class="tech-stack__en">APPLICATION</span>
-                <h3>Android 工程</h3>
-                <p>现有应用工程保留，架构与核心模块信息待补充。</p>
+                <h3>uni-app + Vue 3</h3>
+                <p>经典 uni-app 运行于 Android 容器，领域逻辑与视图通过仓库层解耦。</p>
               </div>
-              <span class="tech-stack__state">详情待补充</span>
+              <span class="tech-stack__state is-ready">已实现</span>
             </article>
             <article>
               <span class="tech-stack__num">02</span>
@@ -100,7 +100,7 @@
 
           <div class="tech-disclaimer">
             <span>NOTE</span>
-            <p>应用技术栈名称、架构图与性能数据尚未提供，本站不进行推测性展示。</p>
+            <p>技术档案依据项目工程与验收文档整理；密钥、证书与运行环境配置不在本站公开。</p>
           </div>
         </div>
       </div>
@@ -108,8 +108,10 @@
       <div class="tech-footer" v-reveal>
         <span>BUILT TO BE UPDATED</span>
         <span class="tech-footer__line"></span>
-        <span>可持续生长的项目档案</span>
-        <i aria-hidden="true">↗</i>
+        <a class="tech-footer__next" href="#tech-dossier">
+          阅读技术档案 / 03 PAGES
+          <i aria-hidden="true">↓</i>
+        </a>
       </div>
     </div>
   </section>

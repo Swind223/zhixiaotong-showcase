@@ -40,8 +40,19 @@ Vite 的 `base` 固定为 `/zhixiaotong-showcase/`，与 GitHub Pages 项目路�
 - [x] 正式二维码（PNG / SVG，已通过机器解码验证）
 - [x] 真实 APP 截图（6 个界面 + 大图查看）
 - [x] 演示视频（《从早课到自习》，01:50）
+- [x] 技术档案（3 页：应用架构 / 智能链路 / 工程交付）
 - [ ] 项目背景与真实文案
 - [ ] 正式 PPT
+
+## 技术档案
+
+`src/components/TechDossier.vue` 提供三页长技术档案：
+
+1. `05.1` 应用架构：uni-app + Vue 3、单向数据流、域快照、持久化恢复与返回栈。
+2. `05.2` 智能链路：Express 5 + TypeScript、SQLite 迁移、FTS5/BM25 检索、RAG、引用校验与地图服务。
+3. `05.3` 工程交付：HBuilderX 与 Android 构建、服务端运行拓扑、自动化测试、GitHub Pages 交付与安全边界。
+
+技术内容依据项目工程与验收文档整理；不公开密钥、证书、服务器地址与运行环境配置。
 
 ## 媒体素材
 
