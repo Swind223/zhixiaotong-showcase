@@ -7,7 +7,7 @@ const activeSheet = ref(sheetIds[0])
 const scrollToSheet = (id, behavior = 'smooth') => {
   const target = document.getElementById(id)
   if (!target) return
-  const offset = window.matchMedia('(max-width: 760px)').matches ? 126 : 96
+  const offset = window.matchMedia('(max-width: 760px)').matches ? 126 : 136
   window.scrollTo({
     top: target.getBoundingClientRect().top + window.scrollY - offset,
     behavior,
@@ -32,46 +32,40 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section id="tech-dossier" class="dossier">
+  <section id="tech" class="dossier">
     <div class="dossier-bg" aria-hidden="true">
       <span class="dossier-word">DOSSIER</span>
       <div class="dossier-grid"></div>
     </div>
 
     <div class="container">
-      <header class="dossier-head" v-reveal>
+      <header class="dossier-head dossier-head--compact" v-reveal>
         <div class="section-kicker">
           <span class="section-num">05</span>
           <span class="section-kicker__line"></span>
-          <span>TECHNICAL DOSSIER</span>
+          <span>TECHNICAL DOSSIER · 03 PAGES</span>
         </div>
 
-        <div class="dossier-head__grid">
+        <div class="dossier-head__compact">
           <div>
             <p class="overline">ENGINEERING NOTES / 工程笔记</p>
-            <h2 class="display-heading display-heading--light">
-              <span>技术不是附录，</span>
-              <em>而是产品的一部分。</em>
-            </h2>
+            <h2 class="dossier-title">技术档案 <em>/ Technical Dossier</em></h2>
+            <p class="dossier-subtitle">技术不是附录，而是产品的一部分。</p>
           </div>
           <div class="dossier-head__aside">
             <p>
-              三页技术档案，拆解端侧分层、检索增强与交付验证。只呈现能被工程与验收记录支撑的信息；密钥、证书与运行环境配置不在本站公开。
+              应用架构、检索增强与工程交付，共三页。桌面端与手机端均只展示当前页，通过上方目录切换。
             </p>
-            <div class="dossier-count">
-              <strong>03</strong>
-              <span>TECH SHEETS<br />ONE PROJECT</span>
-            </div>
+            <span class="dossier-page-count">03 PAGES / ONE PROJECT</span>
           </div>
         </div>
       </header>
-
-      <p class="dossier-mobile-note">移动端分页阅读 · 共 3 页</p>
 
       <nav class="dossier-index" aria-label="技术档案目录" v-reveal>
         <a
           href="#tech-architecture"
           :class="{ 'is-active': activeSheet === 'tech-architecture' }"
+          :aria-current="activeSheet === 'tech-architecture' ? 'page' : undefined"
           @click.prevent="goToSheet('tech-architecture')"
         >
           <span>05.1</span>
@@ -82,6 +76,7 @@ onMounted(async () => {
         <a
           href="#tech-intelligence"
           :class="{ 'is-active': activeSheet === 'tech-intelligence' }"
+          :aria-current="activeSheet === 'tech-intelligence' ? 'page' : undefined"
           @click.prevent="goToSheet('tech-intelligence')"
         >
           <span>05.2</span>
@@ -92,6 +87,7 @@ onMounted(async () => {
         <a
           href="#tech-delivery"
           :class="{ 'is-active': activeSheet === 'tech-delivery' }"
+          :aria-current="activeSheet === 'tech-delivery' ? 'page' : undefined"
           @click.prevent="goToSheet('tech-delivery')"
         >
           <span>05.3</span>
@@ -105,7 +101,7 @@ onMounted(async () => {
       <article
         id="tech-architecture"
         class="tsheet tsheet--architecture"
-        :class="{ 'is-mobile-active': activeSheet === 'tech-architecture' }"
+        :class="{ 'is-active': activeSheet === 'tech-architecture' }"
       >
         <header class="tsheet__head">
           <span class="tsheet__num">05.1</span>
@@ -258,7 +254,7 @@ onMounted(async () => {
       <article
         id="tech-intelligence"
         class="tsheet tsheet--intelligence"
-        :class="{ 'is-mobile-active': activeSheet === 'tech-intelligence' }"
+        :class="{ 'is-active': activeSheet === 'tech-intelligence' }"
       >
         <header class="tsheet__head">
           <span class="tsheet__num">05.2</span>
@@ -435,7 +431,7 @@ onMounted(async () => {
       <article
         id="tech-delivery"
         class="tsheet tsheet--delivery"
-        :class="{ 'is-mobile-active': activeSheet === 'tech-delivery' }"
+        :class="{ 'is-active': activeSheet === 'tech-delivery' }"
       >
         <header class="tsheet__head">
           <span class="tsheet__num">05.3</span>
@@ -583,7 +579,7 @@ onMounted(async () => {
         </footer>
       </article>
 
-      <div class="dossier-end" v-reveal>
+      <div v-if="activeSheet === 'tech-delivery'" class="dossier-end">
         <span>05 / END OF DOSSIER</span>
         <p>技术档案依据智校通工程与验收文档整理。敏感配置、上游密钥、证书与服务器地址不在展示站公开。</p>
         <a href="#deck">继续查看汇报资料 <i aria-hidden="true">↓</i></a>

@@ -6,7 +6,6 @@ import ProjectSection from './components/ProjectSection.vue'
 import FeatureSection from './components/FeatureSection.vue'
 import VideoSection from './components/VideoSection.vue'
 import InterfaceSection from './components/InterfaceSection.vue'
-import TechSection from './components/TechSection.vue'
 import TechDossier from './components/TechDossier.vue'
 import DeckSection from './components/DeckSection.vue'
 import SiteFooter from './components/SiteFooter.vue'
@@ -44,7 +43,6 @@ onBeforeUnmount(() => {
       <FeatureSection />
       <VideoSection />
       <InterfaceSection />
-      <TechSection />
       <TechDossier />
       <DeckSection />
     </main>
